@@ -1,6 +1,6 @@
-# Wand- und Standrahmen für das Tolino Shine 4 (v0.2)
+# Wand- und Standrahmen für das Tolino Shine 4 (v0.4)
 
-> Stand: Entwurf. Einige Masse sind geschätzt (siehe „Masse und Annahmen“); zuerst den Testrahmen drucken.
+> Stand: Testdruck passt, USB-C-Position gemessen. Noch geschätzt: Lage des Displays (`display_oben`).
 
 Parametrisches OpenSCAD-Modell: ein schlanker Bilderrahmen für die Wand beim
 Hauseingang, in dem das Tolino als Dashboard sitzt. Das Display bleibt bis zum
@@ -68,7 +68,7 @@ Display 6", 1072 × 1448 px bei 300 ppi → aktive Fläche 90,8 × 122,6 mm (ber
 |---|---|---|
 | `display_oben` | 11,5 mm | Oberkante Gerät bis Oberkante sichtbares Bild |
 | `display_x_versatz` | 0 | sitzt das Bild seitlich mittig? |
-| `usb_x_versatz` | 0 (unten mittig) | Lage der USB-C-Buchse |
+| `usb_rand_rechts` | 33 mm (aus Messfoto, Testdruck) | Display zu dir: rechter Geräterand bis Mitte USB-C |
 | `geraet_r` | 6 mm | Eckradius des Geräts |
 | `stecker_l` / `stecker_b` | 26 / 13 mm | Länge/Breite deines USB-C-Steckers inkl. Knickschutz |
 
