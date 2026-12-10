@@ -1,0 +1,9 @@
+tolinodash.koplugin/config.local.lua
+wecker/.gradle/
+wecker/build/
+wecker/app/build/
+wecker/local.properties
+
+# macOS / Editoren
+.DS_Store
+*.swp

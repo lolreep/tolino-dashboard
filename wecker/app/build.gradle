@@ -1,0 +1,40 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "ch.arbon.tolinowecker"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "ch.arbon.tolinowecker"
+        // Tolino Shine 4 läuft mit einer alten Android-Version
+        minSdk 19
+        // bewusst niedrig: keine Laufzeit-Berechtigungen, keine Hintergrund-Sperren
+        targetSdk 22
+        versionCode 1
+        versionName "1.0"
+    }
+
+    // Fester Signierschlüssel (im Repo, bewusst öffentlich): So lässt sich eine
+    // neue Version über die alte installieren, egal wo sie gebaut wurde.
+    // Er schützt nichts; installiert wird ohnehin nur per adb.
+    signingConfigs {
+        debug {
+            storeFile rootProject.file("signing.keystore")
+            storePassword "android"
+            keyAlias "tolinowecker"
+            keyPassword "android"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

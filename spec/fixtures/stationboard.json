@@ -1,0 +1,7 @@
+{"station":{"id":"8589540","name":"Romanshorn, Bahnhof"},
+ "stationboard":[
+  {"stop":{"departure":"2026-12-10T10:39:00+0100","departureTimestamp":1796895540,"delay":0,"platform":null,"prognosis":{"departure":null}},"name":"000001","category":"B","number":"1","to":"Arbon, Bahnhof"},
+  {"stop":{"departure":"2026-12-10T10:41:00+0100","departureTimestamp":1796895660,"delay":0,"platform":null,"prognosis":{"departure":null,"platform":null}},"name":"000002","category":"B","number":"1","to":"Arbon, Bahnhof"},
+  {"stop":{"departure":"2026-12-10T10:45:00+0100","departureTimestamp":1796895900,"delay":3,"platform":"","prognosis":{"departure":"2026-12-10T10:48:00+0100"}},"name":"000003","category":"B","number":"2","to":"Roggwil TG, Dorf"},
+  {"stop":{"departure":"2026-12-10T10:52:00+0100","departureTimestamp":1796896320,"delay":null,"platform":"1"},"name":"S7 7123","category":"S","number":"7","to":"Rorschach","cancelled":true}
+ ]}

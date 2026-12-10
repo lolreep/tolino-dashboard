@@ -1,0 +1,6 @@
+{"ac":[
+ {"hex":"4b1a2c","flight":"EDW24K  ","r":"HB-JJA","t":"A320","desc":"AIRBUS A-320","alt_baro":10000,"gs":280.5,"track":250.1,"baro_rate":-1216,"lat":47.5925,"lon":9.3794},
+ {"hex":"4b2f01","r":"HBZXY","t":"ROBI","alt_baro":2500,"gs":90,"track":10,"lat":47.5455,"lon":9.4094},
+ {"hex":"3c6544","flight":"DLH9X","alt_baro":"ground","lat":47.5659,"lon":9.3797},
+ {"hex":"440123","flight":"AUA55","alt_baro":36000,"lat":47.7519,"lon":9.3794}
+],"msg":"No error","now":1796895660000,"total":4}

@@ -1,0 +1,7 @@
+{"latitude":47.57,"longitude":9.38,"timezone":"Europe/Zurich",
+ "current":{"time":1796895000,"temperature_2m":3.4,"apparent_temperature":0.9,"weather_code":3,"wind_speed_10m":11.2,"wind_gusts_10m":27.0,"precipitation":0.0,"relative_humidity_2m":88},
+ "hourly":{"time":[1796889600,1796893200,1796896800,1796900400],
+   "temperature_2m":[2.9,3.3,3.8,4.1],"precipitation":[0,0,0.2,0.4],
+   "precipitation_probability":[0,5,null,40],"weather_code":[3,3,61,61],"wind_speed_10m":[10,11,12,14]},
+ "daily":{"time":[1796857200,1796943600],"weather_code":[61,3],"temperature_2m_max":[5.2,4.0],"temperature_2m_min":[-0.6,-1.2],
+   "precipitation_sum":[1.8,0],"sunrise":[1796885400,1796971860],"sunset":[1796915100,1797001500],"sunshine_duration":[0,7200]}}

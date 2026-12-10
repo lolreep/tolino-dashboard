@@ -1,0 +1,59 @@
+name: Release
+
+# Neues Release: einen Tag setzen, z.B.
+#   git tag v1.0.0 && git push origin v1.0.0
+# oder unter Actions › Release › Run workflow eine Version eingeben.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (z.B. v1.0.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ github.event.inputs.version || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tests
+        run: |
+          sudo apt-get update && sudo apt-get install -y luajit lua-dkjson
+          TZ=Europe/Zurich luajit spec/run.lua
+          TZ=Europe/Zurich luajit spec/smoke.lua
+
+      - name: Plugin-ZIP
+        run: |
+          rm -f tolinodash.koplugin/config.local.lua
+          zip -r "tolinodash.koplugin-${VERSION}.zip" tolinodash.koplugin
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+      - name: Wecker-APK
+        run: |
+          gradle -p wecker assembleDebug --no-daemon
+          cp wecker/app/build/outputs/apk/debug/app-debug.apk "tolino-wecker-${VERSION}.apk"
+
+      - name: Release erstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$VERSION" \
+            "tolinodash.koplugin-${VERSION}.zip" \
+            "tolino-wecker-${VERSION}.apk" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "$VERSION" \
+            --generate-notes
