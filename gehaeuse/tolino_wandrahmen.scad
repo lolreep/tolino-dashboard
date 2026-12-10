@@ -1,6 +1,6 @@
 // =====================================================================
 //  Tolino Shine 4 – Wandrahmen fürs Haus-Dashboard
-//  Parametrisches OpenSCAD-Modell, Version 0.1
+//  Parametrisches OpenSCAD-Modell, Version 0.4
 //
 //  Aufbau (2 Druckteile + 1 Testteil):
 //    1. RAHMEN     – Front mit Displayfenster und Tasche für das Tolino.
@@ -40,8 +40,12 @@ display_oben = 11.5;
 //  seitlicher Versatz aus der Mitte (0 = zentriert)
 display_x_versatz = 0;
 
-// ANNAHME: USB-C-Buchse unten, mittig (x-Versatz aus der Mitte)
-usb_x_versatz = 0;
+// USB-C-Buchse unten, NICHT mittig (Testdruck 2026-12-10).
+// Von vorne gesehen rechts der Mitte. Aus Messfoto: Buchse ~23 mm neben
+// der Gerätemitte (= ~33 mm vom rechten Rand), Kammer hat +-6,5 mm Luft.
+// Negatives x = von vorne gesehen rechts.
+usb_rand_rechts = 33;   // Abstand rechter Geräterand -> Mitte USB-C (von vorne), aus Messfoto
+usb_x_versatz = -(geraet_b/2 - usb_rand_rechts);
 
 /* ---------- Rahmen ------------------------------------------------- */
 spiel        = 0.6;   // Luft rund um das Gerät (pro Seite)
