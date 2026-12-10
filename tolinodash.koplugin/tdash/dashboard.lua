@@ -955,6 +955,7 @@ function Dashboard:finishTick(fetched)
     local now = os.time()
     self:updateLight()
     local live = self.live ~= false
+    if live then self:keepAwake(true, true) end
     local force = self.tick_force
     self.tick_force = nil
     local intervals = self.cfg.refresh or {}
@@ -1063,20 +1064,29 @@ function Dashboard:onCloseWidget()
 end
 
 --- Bildschirm an lassen (Android/Tolino) und Standby verhindern.
-function Dashboard:keepAwake(on)
+-- reassert: im Live-Modus bei jedem Durchlauf erneut setzen, weil KOReader
+-- nach dem Aufwachen oder nach Menüs seinen eigenen Timeout wieder einstellt.
+function Dashboard:keepAwake(on, reassert)
     if not self.cfg.keep_screen_on then return end
-    if on == self._awake then return end
+    if on == self._awake and not reassert then return end
+    if on ~= self._awake then
+        if on then UIManager:preventStandby() else UIManager:allowStandby() end
+    end
     self._awake = on
-    if on then UIManager:preventStandby() else UIManager:allowStandby() end
     if Device:isAndroid() then
         local ok, err = pcall(function()
             local android = require("android")
             local C = require("ffi").C
             if on then
-                self._old_timeout = android.timeout.get()
-                android.timeout.set(C.AKEEP_SCREEN_ON_ENABLED)
+                local cur = android.timeout.get()
+                if cur ~= C.AKEEP_SCREEN_ON_ENABLED and not self._old_saved then
+                    self._old_timeout = cur
+                    self._old_saved = true
+                end
+                if cur ~= C.AKEEP_SCREEN_ON_ENABLED then android.timeout.set(C.AKEEP_SCREEN_ON_ENABLED) end
             else
                 android.timeout.set(self._old_timeout or C.AKEEP_SCREEN_ON_DISABLED)
+                self._old_saved = false
             end
         end)
         if not ok then logger.warn("tolinodash: Bildschirm-Timeout", err) end

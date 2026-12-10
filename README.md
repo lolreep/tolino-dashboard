@@ -280,6 +280,16 @@ hh:mm“. Nach dem Aufwecken holt das Dashboard neue Daten, speichert das
 Bild als Schlafbild und das Tolino schläft nach der eingestellten Zeit wieder
 ein (Tolino-Einstellungen › Energie sparen: kurze Zeit wählen, z.B. 1–5 Min.).
 
+Schläft das Tolino trotz Kabel nach einer Weile ein, zusätzlich Android
+sagen, dass es am Strom wach bleiben soll (gilt nur, solange ein Kabel steckt;
+ohne Kabel schläft es weiter normal):
+
+```
+adb shell settings put global stay_on_while_plugged_in 7
+```
+
+Rückgängig: derselbe Befehl mit `0` am Ende.
+
 KOReader kann das Tolino nicht selbst zu festen Uhrzeiten aufwecken. Das
 übernimmt die kleine Helfer-App **Tolino-Wecker** (Ordner `wecker/`).
 
